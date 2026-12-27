@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Règles de confidentialité – Lepto Mail</title>
+    <meta name="description" content="Règles de confidentialité de Lepto Mail, serveur de messagerie open-source par Letpo-io.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- À COMPLÉTER AVANT LA MISE EN PRODUCTION : remplacer [NOM DE L'ÉDITEUR], [ADRESSE POSTALE OU PAYS] et
+     [ADRESSE DE CONTACT] ci-dessous. Ces mentions sont obligatoires (RGPD + conditions d'usage des API Google). -->
+<body class="legal-page">
+    <div class="legal-container">
+    <div class="legal-topbar">
+        <a class="legal-back" href="index.html">← Retour à l'accueil</a>
+        <a class="legal-logo" href="index.html">LEPTO<span>.IO</span></a>
+    </div>
+    <h1>Règles de confidentialité de Lepto Mail</h1>
+    <p>En vigueur depuis le 27 décembre 2026</p>
+    <p>Lepto Mail est un serveur de messagerie. Son administrateur peut choisir d'enregistrer les sauvegardes du serveur
+        sur Google Drive. Cette page explique quelles données Google sont utilisées par cette fonction, et pourquoi.</p>
+    <p>Responsable : <strong>Lepto IO</strong>, France. Contact : <strong>lepto@frapp42.fr</strong>.</p>
+
+    <h2>Qui est concerné</h2>
+    <p>Seul l'administrateur du serveur relie un compte Google à Lepto Mail. Les titulaires de boîtes aux lettres n'ont
+        pas à le faire, et Lepto Mail n'accède pas à leur compte Google.</p>
+
+    <h2>Données Google utilisées</h2>
+    <ul>
+        <li><strong>Autorisation d'accès :</strong> l'identifiant client, son code secret et le jeton remis par Google
+            après votre accord. Ils servent uniquement à se connecter à Google Drive. Lepto Mail ne reçoit jamais votre
+            mot de passe Google.</li>
+        <li><strong>Fichiers de sauvegarde :</strong> Lepto Mail les crée, les relit pour une restauration et supprime
+            les plus anciens selon la durée de conservation choisie par l'administrateur.</li>
+        <li><strong>Noms et identifiants de fichiers :</strong> ils servent à retrouver les sauvegardes dans
+            l'emplacement choisi.</li>
+    </ul>
+    <p>Lepto Mail n'utilise pas Gmail, Google Agenda, Google Contacts ni votre profil Google. Il ne lit pas le contenu
+        de vos autres documents.</p>
+
+    <h2>Contenu des sauvegardes</h2>
+    <p>Une sauvegarde peut contenir les comptes, messages, agendas, contacts et réglages du serveur. Elle est chiffrée
+        (AES-256-GCM) sur le serveur, avant son envoi. Une copie de la clé des sauvegardes est déposée avec elles,
+        protégée par une phrase secrète que seul l'administrateur connaît. Ni cette phrase secrète ni la clé maître du
+        serveur ne sont envoyées à Google. Google peut en revanche voir le nom, la taille et la date des fichiers.</p>
+
+    <h2>Usage limité</h2>
+    <p>Les données Google servent uniquement à enregistrer, retrouver, restaurer et supprimer les sauvegardes. Elles ne
+        sont ni vendues, ni utilisées pour la publicité, ni pour établir des profils, ni pour entraîner des modèles
+        d'intelligence artificielle. Personne ne les consulte, sauf avec votre accord, pour la sécurité ou si la loi
+        l'exige.</p>
+    <blockquote>
+        <p>L'utilisation et le transfert, par Lepto Mail, des informations reçues des API Google respectent les <a
+                href="https://developers.google.com/terms/api-services-user-data-policy">règles relatives aux données
+                utilisateur des services d'API Google</a>, y compris les exigences d'usage limité.</p>
+        <p lang="en">Lepto Mail's use and transfer of information received from Google APIs adheres to the <a
+                href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data
+                Policy</a>, including the Limited Use requirements.</p>
+    </blockquote>
+
+    <h2>Partage</h2>
+    <p>Les données Google ne sont transmises à aucun tiers. Les échanges ont lieu directement entre le serveur et
+        Google. Google traite les fichiers enregistrés sur Drive selon ses <a
+            href="https://policies.google.com/privacy?hl=fr">propres règles de confidentialité</a>.</p>
+
+    <h2>Sécurité et conservation</h2>
+    <ul>
+        <li>Les autorisations d'accès sont enregistrées sous forme chiffrée sur le serveur.</li>
+        <li>Les échanges avec Google passent par une connexion HTTPS.</li>
+        <li>Les autorisations sont conservées tant que la destination Google Drive est configurée. Des sauvegardes du
+            serveur peuvent en contenir une copie chiffrée, jusqu'à leur suppression.</li>
+        <li>Les sauvegardes sont conservées pendant la durée réglée par l'administrateur.</li>
+    </ul>
+
+    <h2>Retirer l'accès et supprimer les données</h2>
+    <ol>
+        <li>Dans Lepto Mail, retirez la destination Google Drive de la planification.</li>
+        <li>Retirez l'accès de Lepto Mail dans votre <a href="https://myaccount.google.com/connections">compte
+                Google</a>.</li>
+        <li>Supprimez les fichiers de sauvegarde dans Google Drive, puis videz la corbeille. Retirer l'accès ne les
+            supprime pas.</li>
+    </ol>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l'accès à vos données, leur correction, leur suppression ou la limitation de leur usage, en
+        écrivant à <strong>lepto@frapp42.fr</strong>. Si votre boîte est gérée par une organisation, adressez-vous d'abord à son
+        administrateur. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a> ou l'autorité de
+        votre pays.</p>
+
+    <h2>Modifications</h2>
+    <p>Toute modification est publiée sur cette page avec sa nouvelle date. Un nouvel usage des données Google ne
+        commencera pas sans votre accord.</p>
+    <footer class="legal-footer"><a href="conditions.html">Conditions d'utilisation</a></footer>
+    </div>
+</body>
+
+</html>
