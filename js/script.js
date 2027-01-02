@@ -28,16 +28,26 @@
   onScroll();
 
   if (burger && navLinks) {
+    const updateBurgerLabel = () => {
+      const open = burger.getAttribute("aria-expanded") === "true";
+      burger.setAttribute("aria-label", open
+        ? translate("nav.close", "Fermer le menu")
+        : translate("nav.open", "Ouvrir le menu"));
+    };
+    updateBurgerLabel();
+    document.addEventListener("languagechange", updateBurgerLabel);
+
     burger.addEventListener("click", () => {
       const open = navLinks.classList.toggle("nav__links--open");
       burger.setAttribute("aria-expanded", String(open));
-      burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+      updateBurgerLabel();
     });
 
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("nav__links--open");
         burger.setAttribute("aria-expanded", "false");
+        updateBurgerLabel();
       });
     });
   }
@@ -162,21 +172,27 @@
   function initTyping() {
     if (!typedEl) return;
 
-    const phrases = [
+    const frenchPhrases = [
       "Sécurité par conception, pas en option.",
       "Open source. Audité par la communauté.",
       "Vos données chiffrées, auto-hébergées chez vous.",
       "Conforme RGPD. Souverain. Libre.",
     ];
 
+    let phrases = translate("hero.phrases", frenchPhrases);
+
     if (reducedMotion) {
       typedEl.textContent = phrases[0];
+      document.addEventListener("languagechange", () => {
+        typedEl.textContent = translate("hero.phrases", frenchPhrases)[0];
+      });
       return;
     }
 
     let phraseIndex = 0;
     let charIndex = 0;
     let deleting = false;
+    let timer;
 
     function tick() {
       const phrase = phrases[phraseIndex];
@@ -186,10 +202,10 @@
         typedEl.textContent = phrase.slice(0, charIndex);
         if (charIndex === phrase.length) {
           deleting = true;
-          setTimeout(tick, 2200); // pause à la fin de la phrase
+          timer = setTimeout(tick, 2200); // pause à la fin de la phrase
           return;
         }
-        setTimeout(tick, 42 + Math.random() * 45);
+        timer = setTimeout(tick, 42 + Math.random() * 45);
       } else {
         charIndex--;
         typedEl.textContent = phrase.slice(0, charIndex);
@@ -197,11 +213,21 @@
           deleting = false;
           phraseIndex = (phraseIndex + 1) % phrases.length;
         }
-        setTimeout(tick, 22);
+        timer = setTimeout(tick, 22);
       }
     }
 
-    setTimeout(tick, 500);
+    timer = setTimeout(tick, 500);
+
+    // Changement de langue : on repart de la première phrase
+    document.addEventListener("languagechange", () => {
+      clearTimeout(timer);
+      phrases = translate("hero.phrases", frenchPhrases);
+      phraseIndex = 0;
+      charIndex = 0;
+      deleting = false;
+      tick();
+    });
   }
 
   initTyping();
@@ -295,4 +321,25 @@
   }
 
   initProgress();
+
+  /* ---------- Avancement réel de Lepto Mail (AgentTrack) ---------- */
+  // En cas d'échec, la valeur écrite dans index.html reste affichée
+  async function loadMailProgress() {
+    const valueEl = document.getElementById("mailProgressValue");
+    const bar = document.querySelector(".progress__bar[data-progress]");
+    if (!valueEl || !bar) return;
+
+    try {
+      const res = await fetch("https://track.janus.ovh/api/public/projects/prj_a08ebdca02dfbdcf/progress");
+      if (!res.ok) return;
+      const { percentage } = await res.json();
+      if (!Number.isInteger(percentage) || percentage < 0 || percentage > 100) return;
+
+      valueEl.textContent = `${percentage}%`;
+      bar.dataset.progress = percentage;
+      if (bar.style.width) bar.style.width = `${percentage}%`; // barre déjà animée
+    } catch { /* service injoignable */ }
+  }
+
+  loadMailProgress();
 })();
